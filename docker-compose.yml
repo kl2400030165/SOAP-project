@@ -1,0 +1,189 @@
+version: '3.8'
+
+services:
+  # =========================================
+  # PostgreSQL Databases
+  # =========================================
+  postgres:
+    image: postgres:15-alpine
+    container_name: resolvenow-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - resolvenow-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: resolvenow-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@resolvenow.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - resolvenow-network
+
+  # =========================================
+  # Eureka Service Discovery
+  # =========================================
+  eureka-server:
+    build:
+      context: ./resolvenow-backend/eureka-server
+      dockerfile: Dockerfile
+    container_name: resolvenow-eureka
+    ports:
+      - "8761:8761"
+    networks:
+      - resolvenow-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8761/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # =========================================
+  # API Gateway
+  # =========================================
+  api-gateway:
+    build:
+      context: ./resolvenow-backend/api-gateway
+      dockerfile: Dockerfile
+    container_name: resolvenow-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+    networks:
+      - resolvenow-network
+
+  # =========================================
+  # Auth Service
+  # =========================================
+  auth-service:
+    build:
+      context: ./resolvenow-backend/auth-service
+      dockerfile: Dockerfile
+    container_name: resolvenow-auth
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/resolvenow_auth
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    networks:
+      - resolvenow-network
+
+  # =========================================
+  # Complaint Service
+  # =========================================
+  complaint-service:
+    build:
+      context: ./resolvenow-backend/complaint-service
+      dockerfile: Dockerfile
+    container_name: resolvenow-complaint
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/resolvenow_complaint
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    networks:
+      - resolvenow-network
+
+  # =========================================
+  # Assignment Service
+  # =========================================
+  assignment-service:
+    build:
+      context: ./resolvenow-backend/assignment-service
+      dockerfile: Dockerfile
+    container_name: resolvenow-assignment
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/resolvenow_assignment
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    networks:
+      - resolvenow-network
+
+  # =========================================
+  # Notification Service
+  # =========================================
+  notification-service:
+    build:
+      context: ./resolvenow-backend/notification-service
+      dockerfile: Dockerfile
+    container_name: resolvenow-notification
+    ports:
+      - "8084:8084"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/resolvenow_notification
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    networks:
+      - resolvenow-network
+
+  # =========================================
+  # React Frontend
+  # =========================================
+  frontend:
+    build:
+      context: ./resolvenow-frontend
+      dockerfile: Dockerfile
+    container_name: resolvenow-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - resolvenow-network
+
+networks:
+  resolvenow-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

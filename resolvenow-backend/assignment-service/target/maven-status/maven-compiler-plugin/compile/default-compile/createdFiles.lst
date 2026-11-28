@@ -1,0 +1,15 @@
+com\resolvenow\assignmentservice\config\OpenApiConfig.class
+com\resolvenow\assignmentservice\config\AppConfig.class
+com\resolvenow\assignmentservice\repository\AssignmentRepository.class
+com\resolvenow\assignmentservice\dto\AssignmentRequest.class
+com\resolvenow\assignmentservice\dto\AssignmentResponse.class
+com\resolvenow\assignmentservice\entity\Assignment$AssignmentStatus.class
+com\resolvenow\assignmentservice\entity\Assignment$Builder.class
+com\resolvenow\assignmentservice\controller\AssignmentController.class
+com\resolvenow\assignmentservice\service\AssignmentService$AgentInfo.class
+com\resolvenow\assignmentservice\AssignmentServiceApplication.class
+com\resolvenow\assignmentservice\entity\Assignment.class
+com\resolvenow\assignmentservice\exception\GlobalExceptionHandler.class
+com\resolvenow\assignmentservice\service\AssignmentService.class
+com\resolvenow\assignmentservice\dto\UpdateStatusRequest.class
+com\resolvenow\assignmentservice\dto\AssignmentResponse$Builder.class

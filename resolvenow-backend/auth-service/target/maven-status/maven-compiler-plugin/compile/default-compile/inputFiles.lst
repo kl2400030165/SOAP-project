@@ -1,0 +1,15 @@
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\dto\UserDto.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\exception\UserAlreadyExistsException.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\repository\UserRepository.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\dto\RegisterRequest.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\exception\GlobalExceptionHandler.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\config\OpenApiConfig.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\entity\User.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\AuthServiceApplication.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\security\JwtUtils.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\dto\AuthResponse.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\service\AuthService.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\security\SecurityConfig.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\exception\UserNotFoundException.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\controller\AuthController.java
+C:\Users\kunap\Desktop\SOA project\resolvenow-backend\auth-service\src\main\java\com\resolvenow\authservice\dto\LoginRequest.java

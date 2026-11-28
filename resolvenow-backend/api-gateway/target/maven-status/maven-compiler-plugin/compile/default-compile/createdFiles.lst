@@ -1,0 +1,4 @@
+com\resolvenow\apigateway\config\CorsConfig.class
+com\resolvenow\apigateway\config\JwtAuthFilter$Config.class
+com\resolvenow\apigateway\ApiGatewayApplication.class
+com\resolvenow\apigateway\config\JwtAuthFilter.class

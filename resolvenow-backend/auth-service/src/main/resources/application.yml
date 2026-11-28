@@ -26,6 +26,8 @@ eureka:
     fetch-registry: true
   instance:
     prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
 
 jwt:
   secret: resolvenow-super-secret-jwt-key-2024-must-be-at-least-256-bits-long

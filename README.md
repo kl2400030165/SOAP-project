@@ -1,3 +1,4 @@
+
 # ResolveNow – Enterprise Complaint Management System
 
 A production-style, full-stack microservices application built with **Spring Boot**, **React**, **PostgreSQL**, and **Docker**.
@@ -372,3 +373,6 @@ Visit `http://localhost:8761` to see all registered services.
 ---
 
 *Built with ❤️ for the ResolveNow SOA Project*
+=======
+"# SOAP-project" 
+>>>>>>> 462a6a33035daa9976d7476ffecb9c716bac6d46
